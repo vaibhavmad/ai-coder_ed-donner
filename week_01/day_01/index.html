@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pitfire — Arena Duel</title>
+    <meta
+      name="description"
+      content="A one-on-one 3D arena shooter. Arrow keys move and turn. Space shoots."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%2312161b' width='16' height='16'/%3E%3Ccircle cx='8' cy='8' r='3.2' fill='none' stroke='%23e2ff4d' stroke-width='1.4'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Staatliches&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D arena"></canvas>
+    <div id="vignette"></div>
+    <div id="hurt"></div>
+
+    <div id="hud" hidden>
+      <section class="panel you" aria-label="Your health">
+        <header>
+          <span>You</span>
+          <strong id="you-hp">100</strong>
+        </header>
+        <div class="bar"><i id="you-bar"></i></div>
+        <div class="meta">
+          <span id="timer">0.0s</span>
+          <span id="hits">0 hits</span>
+          <span id="ammo">Ready</span>
+        </div>
+        <div class="bar thin" aria-hidden="true"><i id="cool-bar"></i></div>
+      </section>
+      <section class="panel foe" id="foe-panel" aria-label="Warden health">
+        <header>
+          <span>Warden</span>
+          <strong id="foe-hp">100</strong>
+        </header>
+        <div class="bar foe-bar"><i id="foe-bar"></i></div>
+      </section>
+      <p id="hint">Arrows move and turn · Space shoots</p>
+    </div>
+
+    <canvas id="minimap" width="180" height="180" hidden aria-label="Arena map"></canvas>
+
+    <div id="crosshair" hidden aria-hidden="true">
+      <span></span><span></span><span></span><span></span><i></i>
+    </div>
+    <p id="toast" aria-live="polite"></p>
+
+    <div id="overlay">
+      <div class="card">
+        <p class="eyebrow" id="eyebrow">Arena duel</p>
+        <h1 id="title">PITFIRE</h1>
+        <p id="blurb">
+          A one-on-one pit. Turn and move with the arrow keys, fire with the
+          space bar. Pillars and the center block stop bullets. When the Warden
+          paints you with a red laser, break line of sight.
+        </p>
+        <div class="keys" aria-label="Controls">
+          <div><kbd>↑</kbd><span>Forward</span></div>
+          <div><kbd>↓</kbd><span>Back</span></div>
+          <div><kbd>←</kbd><span>Turn left</span></div>
+          <div><kbd>→</kbd><span>Turn right</span></div>
+          <div><kbd class="wide">space</kbd><span>Shoot</span></div>
+        </div>
+        <button id="play" type="button">Enter arena</button>
+      </div>
+    </div>
+
+    <!-- Three.js r149, MIT. Vendored so the arena opens without a network. -->
+    <script src="vendor/three.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
